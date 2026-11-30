@@ -1,0 +1,36 @@
+{
+  "brand": "Novatus",
+  "slug": "novatus",
+  "archetype": "bold-editorial",
+  "sourceMockup": "office/orders/novatus/mockup",
+  "tokens": {
+    "color": {
+      "cream": "#F6F4EE",
+      "surface": "#FFFFFF",
+      "ink": "#14140F",
+      "muted": "#6B6A63",
+      "lime": "#C6F432",
+      "coral": "#FF5B37",
+      "line": "#E4E1D8"
+    },
+    "font": {
+      "display": "Geist",
+      "body": "Plus Jakarta Sans"
+    },
+    "radius": {
+      "card": "24px",
+      "panel": "32px",
+      "hero": "36px"
+    },
+    "shadow": {
+      "card": "0 10px 25px -10px rgba(20,20,15,.6)"
+    }
+  },
+  "pages": {
+    "home": "mockup/pages/index.html",
+    "beli": "mockup/pages/beli/index.html",
+    "checkout": "mockup/pages/checkout/index.html",
+    "bayar": "mockup/pages/bayar/index.html",
+    "sukses": "mockup/pages/sukses/index.html"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T08:15:15.015Z",
+  "updatedAt": "2026-11-30T08:39:11.535Z",
   "source": "live",
   "office": {
     "name": "AI Office",
@@ -7,10 +7,10 @@
     "mode": "running"
   },
   "metrics": {
-    "orders": 25,
-    "working": 1,
+    "orders": 26,
+    "working": 0,
     "done": 3,
-    "brands": 25,
+    "brands": 26,
     "agents": 9
   },
   "agents": [
@@ -18,46 +18,46 @@
       "id": "coordinator",
       "name": "Raka",
       "role": "Orchestrator",
-      "status": "working",
-      "task": "Koordinasi ORD-03 TopUpin",
-      "progress": 40,
+      "status": "idle",
+      "task": "Standby · menunggu task",
+      "progress": 0,
       "tools": [
         "agent",
         "task"
       ],
       "avatar": "R",
       "accent": "#c6f432",
-      "updatedAt": "2026-11-30T08:15:14.888Z"
+      "updatedAt": "2026-11-30T08:27:54.838Z"
     },
     {
       "id": "intake-brief",
       "name": "Nadia",
       "role": "PM / Brief",
-      "status": "done",
-      "task": "Brief ORD-03 TopUpin",
-      "progress": 100,
+      "status": "idle",
+      "task": "Standby · menunggu task",
+      "progress": 0,
       "tools": [
         "read_file",
         "write_file"
       ],
       "avatar": "N",
       "accent": "#22d3ee",
-      "updatedAt": "2026-11-30T08:15:14.773Z"
+      "updatedAt": "2026-11-30T08:27:54.034Z"
     },
     {
       "id": "moda-prompt",
       "name": "Mira",
       "role": "Design Prompt",
-      "status": "done",
-      "task": "Prompt Moda ORD-03 TopUpin",
-      "progress": 100,
+      "status": "idle",
+      "task": "Standby · menunggu task",
+      "progress": 0,
       "tools": [
         "read_file",
         "write_file"
       ],
       "avatar": "M",
       "accent": "#8b5cf6",
-      "updatedAt": "2026-11-30T08:15:14.829Z"
+      "updatedAt": "2026-11-30T08:27:54.435Z"
     },
     {
       "id": "mockup-reviewer",
@@ -78,9 +78,9 @@
       "id": "html-to-next",
       "name": "Bayu",
       "role": "Converter",
-      "status": "idle",
-      "task": "Standby · menunggu task",
-      "progress": 0,
+      "status": "done",
+      "task": "Convert Novatus 5 halaman",
+      "progress": 100,
       "tools": [
         "read_file",
         "write_file",
@@ -88,7 +88,7 @@
       ],
       "avatar": "B",
       "accent": "#ff5a1f",
-      "updatedAt": "2026-11-30T04:23:39.232Z"
+      "updatedAt": "2026-11-30T08:39:11.040Z"
     },
     {
       "id": "catalog-data",
@@ -221,11 +221,11 @@
       "id": "ORD-03",
       "brand": "TopUpin",
       "niche": "Hybrid",
-      "stage": "prompt",
-      "progress": 34,
-      "agent": "moda-prompt",
-      "updatedAt": "2026-11-30T08:15:14.955Z",
-      "note": "Prompt Moda siap; next mockup"
+      "stage": "brief",
+      "progress": 18,
+      "agent": "intake-brief",
+      "updatedAt": "2026-11-30T08:27:35.506Z",
+      "note": "Kumpulkan aset & copy"
     },
     {
       "id": "ORD-04",
@@ -446,9 +446,59 @@
       "agent": "coordinator",
       "updatedAt": "2026-11-30T04:16:34.232Z",
       "note": "Live & handover admin"
+    },
+    {
+      "id": "ORD-26",
+      "brand": "Novatus",
+      "niche": "Hybrid",
+      "stage": "convert",
+      "progress": 100,
+      "agent": "html-to-next",
+      "updatedAt": "2026-11-30T08:39:11.382Z",
+      "note": "5 halaman selesai; flow jalan; next wire Supabase"
     }
   ],
   "activity": [
+    {
+      "at": "2026-11-30T08:39:11.534Z",
+      "agent": "coordinator",
+      "text": "Novatus convert selesai: home, beli, checkout, bayar, sukses"
+    },
+    {
+      "at": "2026-11-30T08:39:11.383Z",
+      "agent": "html-to-next",
+      "text": "ORD-26 Novatus -> convert"
+    },
+    {
+      "at": "2026-11-30T08:39:11.043Z",
+      "agent": "html-to-next",
+      "text": "Bayu -> done · Convert Novatus 5 halaman"
+    },
+    {
+      "at": "2026-11-30T08:27:55.664Z",
+      "agent": "html-to-next",
+      "text": "Mockup Novatus dipakai; mulai convert Next.js"
+    },
+    {
+      "at": "2026-11-30T08:27:55.054Z",
+      "agent": "html-to-next",
+      "text": "Bayu -> working · Convert Novatus ke Next.js"
+    },
+    {
+      "at": "2026-11-30T08:27:54.839Z",
+      "agent": "coordinator",
+      "text": "Raka -> idle · Standby · menunggu task"
+    },
+    {
+      "at": "2026-11-30T08:27:54.437Z",
+      "agent": "moda-prompt",
+      "text": "Mira -> idle · Standby · menunggu task"
+    },
+    {
+      "at": "2026-11-30T08:27:54.035Z",
+      "agent": "intake-brief",
+      "text": "Nadia -> idle · Standby · menunggu task"
+    },
     {
       "at": "2026-11-30T08:15:15.014Z",
       "agent": "coordinator",
