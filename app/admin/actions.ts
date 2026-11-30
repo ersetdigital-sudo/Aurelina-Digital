@@ -15,13 +15,14 @@ type ItemInput = { label: string; value: string; price: string };
 type ParsedItem = { label: string; value: number | null; price: number } | { error: string };
 
 function parseItemInput(input: ItemInput): ParsedItem {
-  const price = Number(input.price);
+  const priceDigits = input.price.replace(/\D/g, "");
+  const price = priceDigits === "" ? NaN : Number(priceDigits);
   if (!Number.isFinite(price) || price < 0) {
     return { error: "Harga jual tidak valid." };
   }
 
-  const rawValue = input.value.trim();
-  const value = rawValue === "" ? null : Number(rawValue);
+  const valueDigits = input.value.replace(/\D/g, "");
+  const value = valueDigits === "" ? null : Number(valueDigits);
   if (value !== null && (!Number.isFinite(value) || value < 0)) {
     return { error: "Nominal tidak valid." };
   }

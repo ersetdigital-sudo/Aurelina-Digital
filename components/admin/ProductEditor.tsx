@@ -7,6 +7,32 @@ import { createItem, removeItem, saveItem, toggleItem } from "@/app/admin/action
 import type { DbItem, DbProductWithItems } from "@/lib/queries";
 import { useToast } from "./ToastProvider";
 
+const onlyDigits = (value: string) => value.replace(/\D/g, "");
+const formatRupiah = (digits: string) => (digits ? `Rp${Number(digits).toLocaleString("id-ID")}` : "");
+
+function RupiahInput({
+  value,
+  onChange,
+  placeholder,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+}) {
+  const [focused, setFocused] = useState(false);
+
+  return (
+    <input
+      inputMode="numeric"
+      value={focused ? value : formatRupiah(value)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      onChange={(event) => onChange(onlyDigits(event.target.value))}
+      placeholder={placeholder}
+    />
+  );
+}
+
 function PriceRow({ item }: { item: DbItem }) {
   const router = useRouter();
   const toast = useToast();
@@ -60,21 +86,11 @@ function PriceRow({ item }: { item: DbItem }) {
       </label>
       <label className="adm-price-field">
         <span>Nominal</span>
-        <input
-          value={value}
-          inputMode="numeric"
-          onChange={(event) => setValue(event.target.value)}
-          placeholder="Opsional"
-        />
+        <RupiahInput value={value} onChange={setValue} placeholder="Opsional" />
       </label>
       <label className="adm-price-field">
         <span>Harga jual</span>
-        <input
-          value={price}
-          inputMode="numeric"
-          onChange={(event) => setPrice(event.target.value)}
-          placeholder="11500"
-        />
+        <RupiahInput value={price} onChange={setPrice} placeholder="Rp0" />
       </label>
       <div className="adm-price-actions">
         <button type="button" className="adm-btn adm-btn-sm" onClick={save} disabled={pending}>
@@ -145,21 +161,11 @@ export function ProductEditor({ product }: { product: DbProductWithItems }) {
             </label>
             <label className="adm-price-field">
               <span>Nominal</span>
-              <input
-                value={value}
-                inputMode="numeric"
-                onChange={(event) => setValue(event.target.value)}
-                placeholder="Contoh: 10000"
-              />
+              <RupiahInput value={value} onChange={setValue} placeholder="Contoh: 10000" />
             </label>
             <label className="adm-price-field">
               <span>Harga jual</span>
-              <input
-                value={price}
-                inputMode="numeric"
-                onChange={(event) => setPrice(event.target.value)}
-                placeholder="Contoh: 11500"
-              />
+              <RupiahInput value={price} onChange={setPrice} placeholder="Contoh: 11500" />
             </label>
             <button type="button" className="adm-btn adm-btn-sm" onClick={add} disabled={pending}>
               <Plus size={16} />

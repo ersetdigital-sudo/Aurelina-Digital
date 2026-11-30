@@ -389,6 +389,12 @@
 
 /* ============ editor harga & nominal ============ */
 
+.admin-root .adm-product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .admin-root .adm-price-editor {
   margin-top: 14px;
   padding-top: 14px;
@@ -409,9 +415,9 @@
 }
 
 .admin-root .adm-price-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: minmax(180px, 1.6fr) minmax(130px, 0.8fr) minmax(150px, 0.9fr) auto;
+  align-items: end;
   gap: 8px;
   padding: 10px;
   border: 1px solid var(--adm-line);
@@ -425,7 +431,6 @@
 
 .admin-root .adm-price-field {
   display: flex;
-  flex: 1 1 110px;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
@@ -464,9 +469,9 @@
 }
 
 .admin-root .adm-price-add {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: minmax(180px, 1.6fr) minmax(130px, 0.8fr) minmax(150px, 0.9fr) auto;
+  align-items: end;
   gap: 8px;
   margin-top: 12px;
   padding: 12px;
@@ -475,12 +480,28 @@
   background: var(--adm-soft);
 }
 
-.admin-root .adm-price-add .adm-price-field {
-  flex: 1 1 130px;
-}
-
 .admin-root .adm-price-add .adm-btn {
   flex: none;
+}
+
+@media (max-width: 900px) {
+  .admin-root .adm-price-row,
+  .admin-root .adm-price-add {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-root .adm-price-actions,
+  .admin-root .adm-price-add .adm-btn {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-root .adm-price-row,
+  .admin-root .adm-price-add {
+    grid-template-columns: 1fr;
+  }
 }
 
 .admin-root .adm-danger {

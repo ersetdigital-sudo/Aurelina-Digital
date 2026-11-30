@@ -20,7 +20,7 @@ export default async function AdminProductsPage() {
         actions={<span className="adm-label">{active} aktif · {products.length} produk · {nominalCount} nominal</span>}
       />
 
-      <div className="adm-grid adm-grid-2">
+      <div className="adm-product-list">
         {products.map((product) => (
           <div key={product.id} className="adm-card">
             <div className="adm-flex" style={{ alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
