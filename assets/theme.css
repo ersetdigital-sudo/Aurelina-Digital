@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root{--ink:#140d2b;--bg:#fff8ef;--pink:#ff5a1f;--orange:#ff5a1f;--yellow:#c6f432;--blue:#1b3fe0;--violet:#1b3fe0;--green:#0a8f5a;--card:#ffffff;--line:#efe3d3}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.font-display{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.grad-hero{background:#1b3fe0}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+a.card:hover,button.card:hover,.opt:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;border:2px solid var(--ink);border-radius:14px;padding:.8rem 1.3rem;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn-primary{background:var(--yellow)}.btn-pink{background:var(--pink);color:#fff}.btn-dark{background:var(--ink);color:#fff}
+.opt{border:2px solid var(--ink);border-radius:14px;background:#fff;padding:.85rem;cursor:pointer;transition:all .15s;text-align:left}
+.opt.active{background:var(--yellow);box-shadow:4px 4px 0 var(--ink)}
+.input{width:100%;border:2px solid var(--ink);border-radius:12px;padding:.75rem 1rem;background:#fff;outline:none}
+.input:focus{box-shadow:3px 3px 0 var(--pink)}
+.tile{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;color:#fff;font-family:"Bricolage Grotesque";font-weight:800;font-size:1.2rem;border:2px solid var(--ink)}
+[class*="gi-"]{background-size:118%;background-position:center;background-repeat:no-repeat;background-color:#140d2b;transition:background-size .3s}
+a:hover [class*="gi-"]{background-size:132%}
+.chip{border:2px solid var(--ink);border-radius:999px;padding:.4rem 1rem;font-weight:600;background:#fff;cursor:pointer}
+.chip.active{background:var(--ink);color:#fff}
+.marquee{display:flex;gap:2rem;animation:mq 25s linear infinite;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+.step{width:2rem;height:2rem;border-radius:999px;display:grid;place-items:center;border:2px solid var(--ink);font-weight:800;background:#fff}
+.step.done{background:var(--green);color:#fff}.step.now{background:var(--pink);color:#fff}
+details summary{cursor:pointer;list-style:none}
+
+.marquee{gap:1.25rem;width:max-content}.mq-rev{animation-direction:reverse}

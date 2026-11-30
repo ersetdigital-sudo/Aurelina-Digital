@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Top Up · Aurelina Digital</title><link rel="stylesheet" href="/assets/theme.css"><script src="/assets/main.js"></script><script src="https://cdn.moda.app/runtime-libs/tailwind-browser-4.1.13-index.global.min.js"></script><style data-moda-export-fonts="true">@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extralight.ttf") format("truetype"); font-style: normal; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extralightitalic.ttf") format("truetype"); font-style: italic; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-light.ttf") format("truetype"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-lightitalic.ttf") format("truetype"); font-style: italic; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-italic.ttf") format("truetype"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-medium.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-mediumitalic.ttf") format("truetype"); font-style: italic; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-semibold.ttf") format("truetype"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-semibolditalic.ttf") format("truetype"); font-style: italic; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-bold.ttf") format("truetype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-bolditalic.ttf") format("truetype"); font-style: italic; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extrabold.ttf") format("truetype"); font-style: normal; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extrabolditalic.ttf") format("truetype"); font-style: italic; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--extralight.ttf") format("truetype"); font-style: normal; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--light.ttf") format("truetype"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--medium.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--semibold.ttf") format("truetype"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--bold.ttf") format("truetype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--extrabold.ttf") format("truetype"); font-style: normal; font-weight: 800; font-display: swap; }</style></head>
+<body><div id="nav"></div>
+<main class="max-w-6xl mx-auto px-4 py-8">
+<div id="head" class="card p-5 md:p-7 flex items-center gap-5 text-white" style="background:#1b3fe0"></div>
+<div class="mt-8 grid lg:grid-cols-[1fr_360px] gap-6 items-start">
+<div class="space-y-6">
+<section class="card p-6"><h2 class="font-display font-extrabold text-xl flex items-center gap-3"><span class="step now">1</span><span id="idTitle">Masukkan User ID</span></h2>
+<div id="idFields" class="mt-4 grid sm:grid-cols-2 gap-3"></div><p id="idHint" class="text-xs mt-3 text-black/55"></p></section>
+<section class="card p-6"><h2 class="font-display font-extrabold text-xl flex items-center gap-3"><span class="step now">2</span>Pilih Nominal</h2>
+<div id="items" class="mt-4 grid grid-cols-2 md:grid-cols-3 gap-3"></div></section>
+<section class="card p-6"><h2 class="font-display font-extrabold text-xl flex items-center gap-3"><span class="step now">3</span>Kontak (untuk bukti transaksi)</h2>
+<div class="mt-4 grid sm:grid-cols-2 gap-3"><input id="wa" class="input" placeholder="No. WhatsApp, cth 0812xxxx" inputmode="tel"><input id="email" class="input" placeholder="Email (opsional)"></div></section>
+</div>
+<aside class="card p-6 lg:sticky lg:top-24"><h3 class="font-display font-extrabold text-xl">Ringkasan</h3>
+<dl class="mt-4 space-y-2 text-sm"><div class="flex justify-between"><dt class="text-black/55">Produk</dt><dd id="sP" class="font-semibold text-right"></dd></div><div class="flex justify-between"><dt class="text-black/55">Item</dt><dd id="sI" class="font-semibold text-right">-</dd></div><div class="flex justify-between"><dt class="text-black/55">Tujuan</dt><dd id="sT" class="font-semibold text-right">-</dd></div></dl>
+<div class="border-t-2 border-dashed border-[#140d2b] my-4"></div><div class="flex justify-between items-end"><span class="font-semibold">Harga</span><span id="sH" class="font-display font-extrabold text-2xl">Rp0</span></div>
+<p id="err" class="text-sm text-[#ff5a1f] font-semibold mt-3"></p>
+<button id="go" class="btn btn-pink w-full mt-4">Lanjut ke Pembayaran →</button>
+<p class="text-xs text-black/50 mt-3 text-center"><span class="inline-flex items-center gap-1"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5 inline-block align-[-2px]" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg> Transaksi aman &amp; terenkripsi</span></p></aside></div>
+</main><div id="foot"></div>
+<script>
+const p=PRODUCTS.find(x=>x.s==new URLSearchParams(location.search).get("p"))||PRODUCTS[0];let sel=null;
+document.title=`Top Up ${p.n} · Aurelina Digital`;
+document.getElementById("head").innerHTML=`<div class="w-20 md:w-28 shrink-0">${tile(p,"!text-3xl shadow-[4px_4px_0_#140d2b]")}</div><div><a href="/" class="text-sm text-white/80">← Beranda</a><h1 class="font-display font-extrabold text-3xl md:text-5xl">${p.n}</h1><p class="text-white/85">${p.pub} · Proses otomatis <svg viewBox="0 0 24 24" class="w-4 h-4 inline-block align-[-2px]" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></p></div>`;
+const isGame=p.cat=="game";
+document.getElementById("idTitle").textContent=isGame?"Masukkan User ID":"Masukkan "+p.idLabel;
+document.getElementById("idFields").innerHTML=`<input id="uid" class="input ${p.id2?"":"sm:col-span-2"}" placeholder="${isGame?"User ID":p.idLabel}">`+(p.id2?`<input id="uid2" class="input" placeholder="${p.id2}">`:"");
+document.getElementById("idHint").textContent=isGame?"User ID dapat dilihat di menu profil dalam game.":"Pastikan data tujuan sudah benar sebelum membayar.";
+document.getElementById("sP").textContent=p.n;
+document.getElementById("items").innerHTML=p.items.map((it,i)=>`<button class="opt" data-i="${i}"><div class="font-bold">${itemLabel(p,it)}</div><div class="text-sm text-[#ff5a1f] font-semibold mt-1">${rp(it[1])}</div></button>`).join("");
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{document.querySelectorAll(".opt").forEach(x=>x.classList.remove("active"));b.classList.add("active");sel=p.items[b.dataset.i];document.getElementById("sI").textContent=itemLabel(p,sel);document.getElementById("sH").textContent=rp(sel[1]);});
+document.addEventListener("input",()=>{const u=document.getElementById("uid").value,u2=document.getElementById("uid2")?.value;document.getElementById("sT").textContent=u?(u+(u2?` (${u2})`:"")):"-";});
+document.getElementById("go").onclick=()=>{const u=document.getElementById("uid").value.trim(),u2=document.getElementById("uid2")?.value.trim()||"",wa=document.getElementById("wa").value.trim(),e=document.getElementById("err");
+if(!u||(p.id2&&!u2))return e.textContent="Lengkapi data tujuan dulu ya.";if(!sel)return e.textContent="Pilih nominal terlebih dahulu.";if(wa.length<9)return e.textContent="Masukkan nomor WhatsApp yang valid.";
+localStorage.setItem("ad_order",JSON.stringify({s:p.s,item:itemLabel(p,sel),price:sel[1],uid:u,uid2:u2,wa,email:document.getElementById("email").value}));location.href="/checkout";};
+</script></body></html>

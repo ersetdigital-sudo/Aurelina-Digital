@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Invoice · Aurelina Digital</title><link rel="stylesheet" href="/assets/theme.css"><script src="/assets/main.js"></script><script src="https://cdn.moda.app/runtime-libs/tailwind-browser-4.1.13-index.global.min.js"></script><style data-moda-export-fonts="true">@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extralight.ttf") format("truetype"); font-style: normal; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extralightitalic.ttf") format("truetype"); font-style: italic; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-light.ttf") format("truetype"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-lightitalic.ttf") format("truetype"); font-style: italic; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-italic.ttf") format("truetype"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-medium.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-mediumitalic.ttf") format("truetype"); font-style: italic; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-semibold.ttf") format("truetype"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-semibolditalic.ttf") format("truetype"); font-style: italic; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-bold.ttf") format("truetype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-bolditalic.ttf") format("truetype"); font-style: italic; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extrabold.ttf") format("truetype"); font-style: normal; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extrabolditalic.ttf") format("truetype"); font-style: italic; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--extralight.ttf") format("truetype"); font-style: normal; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--light.ttf") format("truetype"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--medium.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--semibold.ttf") format("truetype"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--bold.ttf") format("truetype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--extrabold.ttf") format("truetype"); font-style: normal; font-weight: 800; font-display: swap; }</style></head>
+<body><div id="nav"></div>
+<main class="max-w-3xl mx-auto px-4 py-8">
+<div class="flex items-center gap-2 md:gap-4 text-sm font-semibold flex-wrap"><span class="step done"><svg viewBox="0 0 24 24" class="w-4 h-4 inline-block align-[-2px]" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Pilih Produk<span class="w-8 h-0.5 bg-[#140d2b]"></span><span class="step done"><svg viewBox="0 0 24 24" class="w-4 h-4 inline-block align-[-2px]" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Pembayaran<span class="w-8 h-0.5 bg-[#140d2b]"></span><span id="st3" class="step now">3</span>Selesai</div>
+<div id="box" class="mt-6"></div></main><div id="foot"></div>
+<script>
+const id=new URLSearchParams(location.search).get("id");const t=(JSON.parse(localStorage.getItem("ad_tx")||"{}"))[id];
+const box=document.getElementById("box");
+if(!t){box.innerHTML=`<div class="card p-8 text-center"><h1 class="font-display font-extrabold text-3xl">Invoice tidak ditemukan</h1><p class="mt-2 text-black/60">Periksa kembali nomor invoice kamu.</p><a href="/cek-transaksi" class="btn btn-primary mt-6">Cek Transaksi</a></div>`;}
+else{const p=PRODUCTS.find(x=>x.s==t.s);
+function render(){const paid=t.status=="paid",deadline=t.created+3600e3;
+let payBox="";
+if(!paid){if(t.method=="qris"){let q="";for(let i=0;i<121;i++)q+=`<div style="background:${(Math.sin(i*7.3+id.length)*1e4%1+1)%1>.5?"#140d2b":"#fff"}"></div>`;
+payBox=`<div class="text-center"><div class="font-semibold">Scan QRIS dengan e-wallet / m-banking apa pun</div><div class="mx-auto mt-4 w-52 h-52 p-3 bg-white border-2 border-[#140d2b] rounded-xl grid grid-cols-11">${q}</div></div>`;}
+else if(["dana","ovo","gopay","shopeepay"].includes(t.method))payBox=`<div class="text-center"><div class="font-semibold">Kamu akan diarahkan ke aplikasi ${t.methodName}</div><button class="btn btn-primary mt-4">Buka ${t.methodName}</button></div>`;
+else if(["alfamart","indomaret"].includes(t.method))payBox=`<div><div class="text-sm text-black/60">Kode pembayaran ${t.methodName}</div><div class="font-display font-extrabold text-3xl tracking-wider mt-1">${t.va.slice(-12)}</div><p class="text-sm mt-2 text-black/60">Tunjukkan kode ini ke kasir.</p></div>`;
+else payBox=`<div><div class="text-sm text-black/60">Nomor ${t.methodName}</div><div class="flex items-center gap-3 flex-wrap mt-1"><div class="font-display font-extrabold text-3xl tracking-wider">${t.va}</div><button class="chip" onclick="navigator.clipboard.writeText('${t.va}');this.textContent='Tersalin'">Salin</button></div>
+<details class="mt-4 border-2 border-[#140d2b] rounded-xl p-4"><summary class="font-semibold">Cara bayar via m-banking ▾</summary><ol class="list-decimal ml-5 mt-2 text-sm space-y-1"><li>Buka aplikasi m-banking, pilih Transfer › Virtual Account.</li><li>Masukkan nomor VA di atas.</li><li>Pastikan nominal sesuai lalu konfirmasi dengan PIN.</li></ol></details></div>`;}
+box.innerHTML=`<div class="card overflow-hidden"><div class="p-6 md:p-8 ${paid?"bg-[#0a8f5a]":"grad-hero"} text-white"><div class="text-sm font-semibold opacity-90">Invoice #${t.inv}</div>
+<h1 class="font-display font-extrabold text-3xl md:text-4xl mt-1">${paid?"Pembayaran berhasil! <svg viewBox='0 0 24 24' class='w-8 h-8 text-[#ff5a1f] inline-block align-[-2px]' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m3 21 5-14 9 9z'/><path d='M14 4v2M19 9h2M17 6l2-2'/></svg>":"Menunggu pembayaran"}</h1>
+<p class="mt-2 opacity-90">${paid?`${t.item} sudah dikirim ke ${t.uid}.`:`Selesaikan sebelum <b id="cd"></b>`}</p></div>
+<div class="p-6 md:p-8 space-y-6">
+<div class="flex justify-between items-end"><span class="font-semibold">Total bayar</span><span class="font-display font-extrabold text-3xl">${rp(t.total)}</span></div>
+${paid?"":`<div class="bg-[#fff8ef] border-2 border-[#140d2b] rounded-2xl p-5">${payBox}</div>`}
+<dl class="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+<div><dt class="text-black/55">Produk</dt><dd class="font-semibold">${p.n} · ${t.item}</dd></div><div><dt class="text-black/55">Tujuan</dt><dd class="font-semibold">${t.uid}${t.uid2?" ("+t.uid2+")":""}</dd></div>
+<div><dt class="text-black/55">Metode</dt><dd class="font-semibold">${t.methodName}</dd></div><div><dt class="text-black/55">Status</dt><dd class="font-semibold ${paid?"text-[#0a8f5a]":"text-[#ff5a1f]"}">${paid?"SUKSES":"BELUM DIBAYAR"}</dd></div>
+<div><dt class="text-black/55">Harga</dt><dd>${rp(t.price)}</dd></div><div><dt class="text-black/55">Biaya layanan${t.disc?" / diskon":""}</dt><dd>${rp(t.fee)}${t.disc?" / -"+rp(t.disc):""}</dd></div>
+<div><dt class="text-black/55">WhatsApp</dt><dd>${t.wa}</dd></div><div><dt class="text-black/55">Tanggal</dt><dd>${new Date(t.created).toLocaleString("id-ID")}</dd></div></dl>
+<div class="flex flex-wrap gap-3">${paid?`<a href="/" class="btn btn-primary">Top up lagi</a><button class="btn bg-white" onclick="print()">Unduh bukti</button>`:`<button id="sim" class="btn btn-pink">Saya sudah bayar</button><a href="/" class="btn bg-white">Batalkan</a>`}</div>
+${paid?"":`<p class="text-xs text-black/50">Simpan nomor invoice untuk cek status di halaman <a class="underline" href="/cek-transaksi">Cek Transaksi</a>.</p>`}</div></div>`;
+document.getElementById("st3").className="step "+(paid?"done":"now");document.getElementById("st3").innerHTML=paid?`<svg viewBox="0 0 24 24" class="w-4 h-4 inline-block align-[-2px]" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`:"3";
+const s=document.getElementById("sim");if(s)s.onclick=()=>{s.textContent="Memeriksa pembayaran…";setTimeout(()=>{t.status="paid";const all=JSON.parse(localStorage.getItem("ad_tx")||"{}");all[id]=t;localStorage.setItem("ad_tx",JSON.stringify(all));render();},1500);};
+const cd=document.getElementById("cd");if(cd){const tick=()=>{const r=Math.max(0,deadline-Date.now());cd.textContent=`${String(Math.floor(r/60000)).padStart(2,"0")}:${String(Math.floor(r/1000)%60).padStart(2,"0")}`;};tick();clearInterval(window._i);window._i=setInterval(tick,1000);}}
+render();}
+</script></body></html>

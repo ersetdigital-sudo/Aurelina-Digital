@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout · Aurelina Digital</title><link rel="stylesheet" href="/assets/theme.css"><script src="/assets/main.js"></script><script src="https://cdn.moda.app/runtime-libs/tailwind-browser-4.1.13-index.global.min.js"></script><style data-moda-export-fonts="true">@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extralight.ttf") format("truetype"); font-style: normal; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extralightitalic.ttf") format("truetype"); font-style: italic; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-light.ttf") format("truetype"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-lightitalic.ttf") format("truetype"); font-style: italic; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-italic.ttf") format("truetype"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-medium.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-mediumitalic.ttf") format("truetype"); font-style: italic; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-semibold.ttf") format("truetype"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-semibolditalic.ttf") format("truetype"); font-style: italic; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-bold.ttf") format("truetype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-bolditalic.ttf") format("truetype"); font-style: italic; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extrabold.ttf") format("truetype"); font-style: normal; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url("../../fonts/plusjakartasans-extrabolditalic.ttf") format("truetype"); font-style: italic; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--extralight.ttf") format("truetype"); font-style: normal; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--light.ttf") format("truetype"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--medium.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--semibold.ttf") format("truetype"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--bold.ttf") format("truetype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Bricolage Grotesque'; src: url("../../fonts/bricolagegrotesque-opsz-wdth-wght--extrabold.ttf") format("truetype"); font-style: normal; font-weight: 800; font-display: swap; }</style></head>
+<body><div id="nav"></div>
+<main class="max-w-6xl mx-auto px-4 py-8">
+<div class="flex items-center gap-2 md:gap-4 text-sm font-semibold flex-wrap"><span class="step done"><svg viewBox="0 0 24 24" class="w-4 h-4 inline-block align-[-2px]" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Pilih Produk<span class="w-8 h-0.5 bg-[#140d2b]"></span><span class="step now">2</span>Pembayaran<span class="w-8 h-0.5 bg-[#140d2b]"></span><span class="step">3</span>Selesai</div>
+<h1 class="font-display font-extrabold text-3xl md:text-5xl mt-6">Pilih metode pembayaran</h1>
+<div class="mt-8 grid lg:grid-cols-[1fr_380px] gap-6 items-start">
+<div id="pays" class="space-y-6"></div>
+<aside class="card p-6 lg:sticky lg:top-24"><h3 class="font-display font-extrabold text-xl">Detail Pesanan</h3><div id="sum" class="mt-4"></div>
+<div class="border-t-2 border-dashed border-[#140d2b] my-4"></div>
+<dl class="space-y-2 text-sm"><div class="flex justify-between"><dt>Harga</dt><dd id="hp"></dd></div><div class="flex justify-between"><dt>Biaya layanan</dt><dd id="fee">-</dd></div>
+<div class="flex gap-2 pt-2"><input id="promo" class="input !py-2" placeholder="Kode promo"><button id="ap" class="btn btn-dark !py-2">Pakai</button></div><div class="flex justify-between text-[#0a8f5a] font-semibold hidden" id="discRow"><dt>Diskon</dt><dd id="disc"></dd></div></dl>
+<div class="flex justify-between items-end mt-4"><span class="font-semibold">Total bayar</span><span id="tot" class="font-display font-extrabold text-3xl"></span></div>
+<label class="flex gap-2 text-xs mt-4 text-black/60"><input type="checkbox" id="agree" checked=""> Saya setuju dengan syarat &amp; ketentuan Aurelina Digital.</label>
+<p id="err" class="text-sm text-[#ff5a1f] font-semibold mt-2"></p>
+<button id="pay" class="btn btn-pink w-full mt-3">Bayar Sekarang</button></aside></div>
+</main><div id="foot"></div>
+<script>
+const o=JSON.parse(localStorage.getItem("ad_order")||"null");if(!o)location.href="/";
+const p=PRODUCTS.find(x=>x.s==o.s);let m=null,d=0;
+document.getElementById("sum").innerHTML=`<div class="flex gap-4 items-center"><div class="w-16 shrink-0">${tile(p,"!text-xl")}</div><div><div class="font-bold">${p.n}</div><div class="text-sm">${o.item}</div><div class="text-xs text-black/55">Tujuan: ${o.uid}${o.uid2?" ("+o.uid2+")":""}</div></div></div>`;
+document.getElementById("hp").textContent=rp(o.price);
+document.getElementById("pays").innerHTML=PAY.map(g=>`<section class="card p-6"><h2 class="font-display font-extrabold text-xl">${g.g}</h2><div class="mt-4 grid sm:grid-cols-2 gap-3">${g.list.map(x=>`<button class="opt flex justify-between items-center gap-3" data-m="${x[0]}"><span class="font-semibold">${x[1]}</span><span class="text-xs text-black/55 whitespace-nowrap">+${rp(fee(x,o.price))}</span></button>`).join("")}</div></section>`).join("");
+function calc(){const f=m?fee(m,o.price):0;document.getElementById("fee").textContent=m?rp(f):"-";document.getElementById("tot").textContent=rp(o.price+f-d);return o.price+f-d;}
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{document.querySelectorAll(".opt").forEach(x=>x.classList.remove("active"));b.classList.add("active");m=findPay(b.dataset.m);calc();});
+document.getElementById("ap").onclick=()=>{const c=document.getElementById("promo").value.trim().toUpperCase();if(c=="AURELINA5"){d=Math.min(Math.round(o.price*0.05),10000);document.getElementById("discRow").classList.remove("hidden");document.getElementById("disc").textContent="-"+rp(d);document.getElementById("err").textContent="";}else{d=0;document.getElementById("discRow").classList.add("hidden");document.getElementById("err").textContent="Kode promo tidak valid.";}calc();};
+calc();
+document.getElementById("pay").onclick=()=>{const e=document.getElementById("err");if(!m)return e.textContent="Pilih metode pembayaran dulu.";if(!document.getElementById("agree").checked)return e.textContent="Setujui syarat & ketentuan.";
+const inv="AD"+Date.now().toString().slice(-9);const tx={...o,inv,method:m[0],methodName:m[1],fee:fee(m,o.price),disc:d,total:calc(),created:Date.now(),va:"8808"+Math.floor(1e9+Math.random()*9e9)};
+const all=JSON.parse(localStorage.getItem("ad_tx")||"{}");all[inv]=tx;localStorage.setItem("ad_tx",JSON.stringify(all));location.href="/invoice?id="+inv;};
+</script></body></html>

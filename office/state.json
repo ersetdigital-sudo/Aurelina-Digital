@@ -1,0 +1,545 @@
+{
+  "updatedAt": "2026-11-30T05:13:20.539Z",
+  "source": "live",
+  "office": {
+    "name": "AI Office",
+    "studio": "PPOB & Game Storefront",
+    "mode": "running"
+  },
+  "metrics": {
+    "orders": 25,
+    "working": 0,
+    "done": 3,
+    "brands": 25,
+    "agents": 9
+  },
+  "agents": [
+    {
+      "id": "coordinator",
+      "name": "Raka",
+      "role": "Orchestrator",
+      "status": "idle",
+      "task": "Standby · menunggu task",
+      "progress": 0,
+      "tools": [
+        "agent",
+        "task"
+      ],
+      "avatar": "R",
+      "accent": "#c6f432",
+      "updatedAt": "2026-11-30T04:23:39.232Z"
+    },
+    {
+      "id": "intake-brief",
+      "name": "Nadia",
+      "role": "PM / Brief",
+      "status": "idle",
+      "task": "Standby · menunggu task",
+      "progress": 0,
+      "tools": [
+        "read_file",
+        "write_file"
+      ],
+      "avatar": "N",
+      "accent": "#22d3ee",
+      "updatedAt": "2026-11-30T04:23:39.232Z"
+    },
+    {
+      "id": "moda-prompt",
+      "name": "Mira",
+      "role": "Design Prompt",
+      "status": "idle",
+      "task": "Standby · menunggu task",
+      "progress": 0,
+      "tools": [
+        "read_file",
+        "write_file"
+      ],
+      "avatar": "M",
+      "accent": "#8b5cf6",
+      "updatedAt": "2026-11-30T04:23:39.232Z"
+    },
+    {
+      "id": "mockup-reviewer",
+      "name": "Dimas",
+      "role": "Design QA",
+      "status": "idle",
+      "task": "Standby · menunggu task",
+      "progress": 0,
+      "tools": [
+        "read_file",
+        "grep"
+      ],
+      "avatar": "D",
+      "accent": "#f472b6",
+      "updatedAt": "2026-11-30T04:23:39.232Z"
+    },
+    {
+      "id": "html-to-next",
+      "name": "Bayu",
+      "role": "Converter",
+      "status": "idle",
+      "task": "Standby · menunggu task",
+      "progress": 0,
+      "tools": [
+        "read_file",
+        "write_file",
+        "shell_command"
+      ],
+      "avatar": "B",
+      "accent": "#ff5a1f",
+      "updatedAt": "2026-11-30T04:23:39.232Z"
+    },
+    {
+      "id": "catalog-data",
+      "name": "Sari",
+      "role": "Data & Harga",
+      "status": "idle",
+      "task": "Standby · menunggu task",
+      "progress": 0,
+      "tools": [
+        "read_file",
+        "write_file"
+      ],
+      "avatar": "S",
+      "accent": "#eab308",
+      "updatedAt": "2026-11-30T04:23:39.232Z"
+    },
+    {
+      "id": "qa-reviewer",
+      "name": "Tiara",
+      "role": "Quality Gate",
+      "status": "idle",
+      "task": "Standby · menunggu task",
+      "progress": 0,
+      "tools": [
+        "shell_command",
+        "grep"
+      ],
+      "avatar": "T",
+      "accent": "#38bdf8",
+      "updatedAt": "2026-11-30T04:23:39.232Z"
+    },
+    {
+      "id": "deployer",
+      "name": "Arga",
+      "role": "Supabase · GitHub · Vercel",
+      "status": "idle",
+      "task": "Standby · menunggu task",
+      "progress": 0,
+      "tools": [
+        "shell_command"
+      ],
+      "avatar": "A",
+      "accent": "#22c55e",
+      "updatedAt": "2026-11-30T04:23:39.232Z"
+    },
+    {
+      "id": "backend-integrator",
+      "name": "Bima",
+      "role": "Supabase Integration",
+      "status": "done",
+      "task": "Supabase live: schema, seed, admin, wiring",
+      "progress": 100,
+      "tools": [
+        "read_file",
+        "write_file",
+        "edit_file",
+        "grep",
+        "glob",
+        "shell_command"
+      ],
+      "avatar": "B",
+      "accent": "#14b8a6",
+      "updatedAt": "2026-11-30T05:13:20.539Z"
+    }
+  ],
+  "pipeline": [
+    {
+      "id": "brief",
+      "name": "Brief",
+      "color": "#c6f432"
+    },
+    {
+      "id": "prompt",
+      "name": "Moda Prompt",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "mockup",
+      "name": "Mockup",
+      "color": "#22d3ee"
+    },
+    {
+      "id": "convert",
+      "name": "Convert Next",
+      "color": "#ff5a1f"
+    },
+    {
+      "id": "wire",
+      "name": "Wire Supabase",
+      "color": "#14b8a6"
+    },
+    {
+      "id": "qa",
+      "name": "QA",
+      "color": "#eab308"
+    },
+    {
+      "id": "deploy",
+      "name": "Deploy",
+      "color": "#22c55e"
+    },
+    {
+      "id": "done",
+      "name": "Selesai",
+      "color": "#34d399"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-01",
+      "brand": "Lunasin",
+      "niche": "PPOB",
+      "stage": "brief",
+      "progress": 18,
+      "agent": "intake-brief",
+      "updatedAt": "2026-11-30T04:22:46.232Z",
+      "note": "Kumpulkan aset & copy"
+    },
+    {
+      "id": "ORD-02",
+      "brand": "PulsaKu",
+      "niche": "Game",
+      "stage": "brief",
+      "progress": 18,
+      "agent": "intake-brief",
+      "updatedAt": "2026-11-30T04:21:53.232Z",
+      "note": "Kumpulkan aset & copy"
+    },
+    {
+      "id": "ORD-03",
+      "brand": "TopUpin",
+      "niche": "Hybrid",
+      "stage": "brief",
+      "progress": 18,
+      "agent": "intake-brief",
+      "updatedAt": "2026-11-30T04:21:00.232Z",
+      "note": "Kumpulkan aset & copy"
+    },
+    {
+      "id": "ORD-04",
+      "brand": "BayarCepat",
+      "niche": "PPOB",
+      "stage": "prompt",
+      "progress": 34,
+      "agent": "moda-prompt",
+      "updatedAt": "2026-11-30T04:20:07.232Z",
+      "note": "Susun prompt Moda"
+    },
+    {
+      "id": "ORD-05",
+      "brand": "IsiPulsa",
+      "niche": "Game",
+      "stage": "prompt",
+      "progress": 34,
+      "agent": "moda-prompt",
+      "updatedAt": "2026-11-30T04:19:14.232Z",
+      "note": "Susun prompt Moda"
+    },
+    {
+      "id": "ORD-06",
+      "brand": "DompetKu",
+      "niche": "Hybrid",
+      "stage": "prompt",
+      "progress": 34,
+      "agent": "moda-prompt",
+      "updatedAt": "2026-11-30T04:18:21.232Z",
+      "note": "Susun prompt Moda"
+    },
+    {
+      "id": "ORD-07",
+      "brand": "TokoPulsa",
+      "niche": "PPOB",
+      "stage": "prompt",
+      "progress": 34,
+      "agent": "moda-prompt",
+      "updatedAt": "2026-11-30T04:17:28.232Z",
+      "note": "Susun prompt Moda"
+    },
+    {
+      "id": "ORD-08",
+      "brand": "KilatTopUp",
+      "niche": "Game",
+      "stage": "mockup",
+      "progress": 50,
+      "agent": "mockup-reviewer",
+      "updatedAt": "2026-11-30T04:16:35.232Z",
+      "note": "Mockup editable di Moda"
+    },
+    {
+      "id": "ORD-09",
+      "brand": "PulsaNow",
+      "niche": "Hybrid",
+      "stage": "mockup",
+      "progress": 50,
+      "agent": "mockup-reviewer",
+      "updatedAt": "2026-11-30T04:15:42.232Z",
+      "note": "Mockup editable di Moda"
+    },
+    {
+      "id": "ORD-10",
+      "brand": "BayarGampang",
+      "niche": "PPOB",
+      "stage": "mockup",
+      "progress": 50,
+      "agent": "mockup-reviewer",
+      "updatedAt": "2026-11-30T04:14:49.232Z",
+      "note": "Mockup editable di Moda"
+    },
+    {
+      "id": "ORD-11",
+      "brand": "TopUpKita",
+      "niche": "Game",
+      "stage": "mockup",
+      "progress": 50,
+      "agent": "mockup-reviewer",
+      "updatedAt": "2026-11-30T04:13:56.232Z",
+      "note": "Mockup editable di Moda"
+    },
+    {
+      "id": "ORD-12",
+      "brand": "PulsaMurah",
+      "niche": "Hybrid",
+      "stage": "convert",
+      "progress": 66,
+      "agent": "html-to-next",
+      "updatedAt": "2026-11-30T04:13:03.232Z",
+      "note": "Mapping blocks + theme tokens"
+    },
+    {
+      "id": "ORD-13",
+      "brand": "SinergiPay",
+      "niche": "PPOB",
+      "stage": "convert",
+      "progress": 66,
+      "agent": "html-to-next",
+      "updatedAt": "2026-11-30T04:12:10.232Z",
+      "note": "Mapping blocks + theme tokens"
+    },
+    {
+      "id": "ORD-14",
+      "brand": "PayLite",
+      "niche": "Game",
+      "stage": "convert",
+      "progress": 66,
+      "agent": "html-to-next",
+      "updatedAt": "2026-11-30T04:11:17.232Z",
+      "note": "Mapping blocks + theme tokens"
+    },
+    {
+      "id": "ORD-15",
+      "brand": "IsiKu",
+      "niche": "Hybrid",
+      "stage": "wire",
+      "progress": 76,
+      "agent": "backend-integrator",
+      "updatedAt": "2026-11-30T04:10:24.232Z",
+      "note": "Sambung Supabase + auth admin"
+    },
+    {
+      "id": "ORD-16",
+      "brand": "TopUpCepat",
+      "niche": "PPOB",
+      "stage": "wire",
+      "progress": 76,
+      "agent": "backend-integrator",
+      "updatedAt": "2026-11-30T04:09:31.232Z",
+      "note": "Sambung Supabase + auth admin"
+    },
+    {
+      "id": "ORD-17",
+      "brand": "PulsaExpress",
+      "niche": "Game",
+      "stage": "qa",
+      "progress": 82,
+      "agent": "qa-reviewer",
+      "updatedAt": "2026-11-30T04:23:38.232Z",
+      "note": "Cek responsive & flow order"
+    },
+    {
+      "id": "ORD-18",
+      "brand": "BayarPraktis",
+      "niche": "Hybrid",
+      "stage": "qa",
+      "progress": 82,
+      "agent": "qa-reviewer",
+      "updatedAt": "2026-11-30T04:22:45.232Z",
+      "note": "Cek responsive & flow order"
+    },
+    {
+      "id": "ORD-19",
+      "brand": "DigitalKu",
+      "niche": "PPOB",
+      "stage": "qa",
+      "progress": 82,
+      "agent": "qa-reviewer",
+      "updatedAt": "2026-11-30T04:21:52.232Z",
+      "note": "Cek responsive & flow order"
+    },
+    {
+      "id": "ORD-20",
+      "brand": "TopUpZone",
+      "niche": "Game",
+      "stage": "deploy",
+      "progress": 94,
+      "agent": "deployer",
+      "updatedAt": "2026-11-30T04:20:59.232Z",
+      "note": "Supabase env + Vercel"
+    },
+    {
+      "id": "ORD-21",
+      "brand": "PulsaHemat",
+      "niche": "Hybrid",
+      "stage": "deploy",
+      "progress": 94,
+      "agent": "deployer",
+      "updatedAt": "2026-11-30T04:20:06.232Z",
+      "note": "Supabase env + Vercel"
+    },
+    {
+      "id": "ORD-22",
+      "brand": "BayarSini",
+      "niche": "PPOB",
+      "stage": "deploy",
+      "progress": 94,
+      "agent": "deployer",
+      "updatedAt": "2026-11-30T04:19:13.232Z",
+      "note": "Supabase env + Vercel"
+    },
+    {
+      "id": "ORD-23",
+      "brand": "IsiSaldo",
+      "niche": "Game",
+      "stage": "done",
+      "progress": 100,
+      "agent": "coordinator",
+      "updatedAt": "2026-11-30T04:18:20.232Z",
+      "note": "Live & handover admin"
+    },
+    {
+      "id": "ORD-24",
+      "brand": "TopUpPro",
+      "niche": "Hybrid",
+      "stage": "done",
+      "progress": 100,
+      "agent": "coordinator",
+      "updatedAt": "2026-11-30T04:17:27.232Z",
+      "note": "Live & handover admin"
+    },
+    {
+      "id": "ORD-25",
+      "brand": "PulsaKita",
+      "niche": "PPOB",
+      "stage": "done",
+      "progress": 100,
+      "agent": "coordinator",
+      "updatedAt": "2026-11-30T04:16:34.232Z",
+      "note": "Live & handover admin"
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-11-30T05:13:20.539Z",
+      "agent": "backend-integrator",
+      "text": "Bima -> done · Supabase live: schema, seed, admin, wiring"
+    },
+    {
+      "at": "2026-11-30T04:24:55.199Z",
+      "agent": "backend-integrator",
+      "text": "Bima -> working · Wire Supabase"
+    },
+    {
+      "at": "2026-11-30T04:23:27.232Z",
+      "agent": "deployer",
+      "text": "ORD-23 PulsaKita live di Vercel"
+    },
+    {
+      "at": "2026-11-30T04:23:05.232Z",
+      "agent": "qa-reviewer",
+      "text": "ORD-20 lolos build & responsive"
+    },
+    {
+      "at": "2026-11-30T04:22:41.232Z",
+      "agent": "html-to-next",
+      "text": "ORD-13 dikonversi ke blocks + tokens"
+    },
+    {
+      "at": "2026-11-30T04:22:34.232Z",
+      "agent": "backend-integrator",
+      "text": "Shared Supabase module siap dipakai"
+    },
+    {
+      "at": "2026-11-30T04:22:08.232Z",
+      "agent": "mockup-reviewer",
+      "text": "Mockup ORD-09 disetujui"
+    },
+    {
+      "at": "2026-11-30T04:21:39.232Z",
+      "agent": "moda-prompt",
+      "text": "Prompt Moda ORD-05 siap dipakai"
+    },
+    {
+      "at": "2026-11-30T04:20:59.232Z",
+      "agent": "intake-brief",
+      "text": "Brief ORD-02 lengkap (aset QRIS masuk)"
+    },
+    {
+      "at": "2026-11-30T04:20:09.232Z",
+      "agent": "catalog-data",
+      "text": "22 paket data & 10 token PLN tersinkron"
+    },
+    {
+      "at": "2026-11-30T04:19:19.232Z",
+      "agent": "coordinator",
+      "text": "25 order dibagi ke pipeline"
+    }
+  ],
+  "catalog": [
+    {
+      "name": "Pulsa",
+      "count": 14,
+      "color": "#c6f432"
+    },
+    {
+      "name": "Paket Data",
+      "count": 22,
+      "color": "#22d3ee"
+    },
+    {
+      "name": "Token PLN",
+      "count": 10,
+      "color": "#eab308"
+    },
+    {
+      "name": "Game",
+      "count": 67,
+      "color": "#ff5a1f"
+    },
+    {
+      "name": "Streaming",
+      "count": 32,
+      "color": "#8b5cf6"
+    },
+    {
+      "name": "Uang Elektronik",
+      "count": 5,
+      "color": "#38bdf8"
+    },
+    {
+      "name": "Tagihan",
+      "count": 6,
+      "color": "#f472b6"
+    }
+  ]
+}
