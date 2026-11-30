@@ -429,6 +429,34 @@
   opacity: 0.55;
 }
 
+.admin-root .adm-price-row-view {
+  background: #fbfcfe;
+}
+
+.admin-root .adm-price-view {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.admin-root .adm-price-view span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--adm-muted);
+}
+
+.admin-root .adm-price-view b {
+  overflow: hidden;
+  color: var(--adm-ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .admin-root .adm-price-field {
   display: flex;
   flex-direction: column;
@@ -459,6 +487,13 @@
   outline: none;
   border-color: var(--adm-ink);
   box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+.admin-root .adm-price-preview {
+  color: var(--adm-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.1;
 }
 
 .admin-root .adm-price-actions {

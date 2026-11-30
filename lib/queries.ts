@@ -352,46 +352,25 @@ export async function updateProductItem(
   const { supabase, id } = await brandId();
   if (!id) return false;
 
-  const { data: item } = await supabase
+  // RLS scopes this to the admin's brand; one round trip instead of pre-reading.
+  const { data, error } = await supabase
     .from("product_items")
-    .select("product_id")
+    .update(patch)
     .eq("id", itemId)
-    .maybeSingle();
-  if (!item) return false;
-
-  const { data: product } = await supabase
-    .from("products")
-    .select("id")
-    .eq("id", item.product_id)
-    .eq("brand_id", id)
-    .maybeSingle();
-  if (!product) return false;
-
-  const { error } = await supabase.from("product_items").update(patch).eq("id", itemId);
-  return !error;
+    .select("id");
+  return !error && (data?.length ?? 0) === 1;
 }
 
 export async function deleteProductItem(itemId: string) {
   const { supabase, id } = await brandId();
   if (!id) return false;
 
-  const { data: item } = await supabase
+  const { data, error } = await supabase
     .from("product_items")
-    .select("product_id")
+    .delete()
     .eq("id", itemId)
-    .maybeSingle();
-  if (!item) return false;
-
-  const { data: product } = await supabase
-    .from("products")
-    .select("id")
-    .eq("id", item.product_id)
-    .eq("brand_id", id)
-    .maybeSingle();
-  if (!product) return false;
-
-  const { error } = await supabase.from("product_items").delete().eq("id", itemId);
-  return !error;
+    .select("id");
+  return !error && (data?.length ?? 0) === 1;
 }
 
 export async function adminOrders(): Promise<DbOrder[]> {
