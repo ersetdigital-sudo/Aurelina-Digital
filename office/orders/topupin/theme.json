@@ -1,0 +1,43 @@
+{
+  "brand": "TopUpin",
+  "slug": "topupin",
+  "archetype": "bold-gradient",
+  "tokens": {
+    "color": {
+      "bg": "#FAF7FF",
+      "surface": "#FFFFFF",
+      "ink": "#1B1B3A",
+      "muted": "#6B7280",
+      "primary": "#7C3AED",
+      "accent": "#22D3EE",
+      "highlight": "#FBBF24",
+      "line": "#E9E3F5"
+    },
+    "font": {
+      "display": "Bricolage Grotesque",
+      "body": "Plus Jakarta Sans"
+    },
+    "radius": {
+      "card": "24px",
+      "pill": "999px",
+      "input": "14px"
+    },
+    "shadow": {
+      "card": "0 24px 60px -30px rgba(27,27,58,.35)"
+    },
+    "spacing": {
+      "section": "80px",
+      "gap": "20px"
+    }
+  },
+  "sections": [
+    "hero",
+    "quick-buy",
+    "game-catalog",
+    "ppob-catalog",
+    "steps",
+    "features",
+    "faq",
+    "footer"
+  ]
+}

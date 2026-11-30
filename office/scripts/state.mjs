@@ -76,6 +76,7 @@ if (cmd === "agent") {
   if (b) order.stage = b;
   if (flags.progress !== undefined) order.progress = Number(flags.progress);
   if (flags.note) order.note = flags.note;
+  if (flags.agent) order.agent = flags.agent;
   order.updatedAt = new Date().toISOString();
   pushActivity(state, order.agent, `${order.id} ${order.brand} -> ${order.stage}`);
   await save(state);

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T05:13:20.539Z",
+  "updatedAt": "2026-11-30T08:15:15.015Z",
   "source": "live",
   "office": {
     "name": "AI Office",
@@ -8,7 +8,7 @@
   },
   "metrics": {
     "orders": 25,
-    "working": 0,
+    "working": 1,
     "done": 3,
     "brands": 25,
     "agents": 9
@@ -18,46 +18,46 @@
       "id": "coordinator",
       "name": "Raka",
       "role": "Orchestrator",
-      "status": "idle",
-      "task": "Standby · menunggu task",
-      "progress": 0,
+      "status": "working",
+      "task": "Koordinasi ORD-03 TopUpin",
+      "progress": 40,
       "tools": [
         "agent",
         "task"
       ],
       "avatar": "R",
       "accent": "#c6f432",
-      "updatedAt": "2026-11-30T04:23:39.232Z"
+      "updatedAt": "2026-11-30T08:15:14.888Z"
     },
     {
       "id": "intake-brief",
       "name": "Nadia",
       "role": "PM / Brief",
-      "status": "idle",
-      "task": "Standby · menunggu task",
-      "progress": 0,
+      "status": "done",
+      "task": "Brief ORD-03 TopUpin",
+      "progress": 100,
       "tools": [
         "read_file",
         "write_file"
       ],
       "avatar": "N",
       "accent": "#22d3ee",
-      "updatedAt": "2026-11-30T04:23:39.232Z"
+      "updatedAt": "2026-11-30T08:15:14.773Z"
     },
     {
       "id": "moda-prompt",
       "name": "Mira",
       "role": "Design Prompt",
-      "status": "idle",
-      "task": "Standby · menunggu task",
-      "progress": 0,
+      "status": "done",
+      "task": "Prompt Moda ORD-03 TopUpin",
+      "progress": 100,
       "tools": [
         "read_file",
         "write_file"
       ],
       "avatar": "M",
       "accent": "#8b5cf6",
-      "updatedAt": "2026-11-30T04:23:39.232Z"
+      "updatedAt": "2026-11-30T08:15:14.829Z"
     },
     {
       "id": "mockup-reviewer",
@@ -221,11 +221,11 @@
       "id": "ORD-03",
       "brand": "TopUpin",
       "niche": "Hybrid",
-      "stage": "brief",
-      "progress": 18,
-      "agent": "intake-brief",
-      "updatedAt": "2026-11-30T04:21:00.232Z",
-      "note": "Kumpulkan aset & copy"
+      "stage": "prompt",
+      "progress": 34,
+      "agent": "moda-prompt",
+      "updatedAt": "2026-11-30T08:15:14.955Z",
+      "note": "Prompt Moda siap; next mockup"
     },
     {
       "id": "ORD-04",
@@ -449,6 +449,31 @@
     }
   ],
   "activity": [
+    {
+      "at": "2026-11-30T08:15:15.014Z",
+      "agent": "coordinator",
+      "text": "ORD-03 TopUpin: brief + prompt Moda siap"
+    },
+    {
+      "at": "2026-11-30T08:15:14.955Z",
+      "agent": "moda-prompt",
+      "text": "ORD-03 TopUpin -> prompt"
+    },
+    {
+      "at": "2026-11-30T08:15:14.889Z",
+      "agent": "coordinator",
+      "text": "Raka -> working · Koordinasi ORD-03 TopUpin"
+    },
+    {
+      "at": "2026-11-30T08:15:14.830Z",
+      "agent": "moda-prompt",
+      "text": "Mira -> done · Prompt Moda ORD-03 TopUpin"
+    },
+    {
+      "at": "2026-11-30T08:15:14.773Z",
+      "agent": "intake-brief",
+      "text": "Nadia -> done · Brief ORD-03 TopUpin"
+    },
     {
       "at": "2026-11-30T05:13:20.539Z",
       "agent": "backend-integrator",
