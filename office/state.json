@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T08:39:11.535Z",
+  "updatedAt": "2026-11-30T10:43:18.906Z",
   "source": "live",
   "office": {
     "name": "AI Office",
@@ -139,7 +139,7 @@
       "name": "Bima",
       "role": "Supabase Integration",
       "status": "done",
-      "task": "Supabase live: schema, seed, admin, wiring",
+      "task": "Wire Novatus Supabase",
       "progress": 100,
       "tools": [
         "read_file",
@@ -151,7 +151,7 @@
       ],
       "avatar": "B",
       "accent": "#14b8a6",
-      "updatedAt": "2026-11-30T05:13:20.539Z"
+      "updatedAt": "2026-11-30T10:43:18.782Z"
     }
   ],
   "pipeline": [
@@ -451,14 +451,29 @@
       "id": "ORD-26",
       "brand": "Novatus",
       "niche": "Hybrid",
-      "stage": "convert",
+      "stage": "wire",
       "progress": 100,
-      "agent": "html-to-next",
-      "updatedAt": "2026-11-30T08:39:11.382Z",
-      "note": "5 halaman selesai; flow jalan; next wire Supabase"
+      "agent": "backend-integrator",
+      "updatedAt": "2026-11-30T10:43:18.848Z",
+      "note": "Supabase live: brand, katalog, API order"
     }
   ],
   "activity": [
+    {
+      "at": "2026-11-30T10:43:18.905Z",
+      "agent": "backend-integrator",
+      "text": "Novatus wire Supabase selesai (test INV-261130-CC0635)"
+    },
+    {
+      "at": "2026-11-30T10:43:18.849Z",
+      "agent": "backend-integrator",
+      "text": "ORD-26 Novatus -> wire"
+    },
+    {
+      "at": "2026-11-30T10:43:18.783Z",
+      "agent": "backend-integrator",
+      "text": "Bima -> done · Wire Novatus Supabase"
+    },
     {
       "at": "2026-11-30T08:39:11.534Z",
       "agent": "coordinator",
