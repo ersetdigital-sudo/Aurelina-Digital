@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T10:43:18.906Z",
+  "updatedAt": "2026-11-30T10:55:40.304Z",
   "source": "live",
   "office": {
     "name": "AI Office",
@@ -109,16 +109,16 @@
       "id": "qa-reviewer",
       "name": "Tiara",
       "role": "Quality Gate",
-      "status": "idle",
-      "task": "Standby · menunggu task",
-      "progress": 0,
+      "status": "done",
+      "task": "QA Novatus admin",
+      "progress": 100,
       "tools": [
         "shell_command",
         "grep"
       ],
       "avatar": "T",
       "accent": "#38bdf8",
-      "updatedAt": "2026-11-30T04:23:39.232Z"
+      "updatedAt": "2026-11-30T10:55:40.221Z"
     },
     {
       "id": "deployer",
@@ -451,14 +451,29 @@
       "id": "ORD-26",
       "brand": "Novatus",
       "niche": "Hybrid",
-      "stage": "wire",
+      "stage": "qa",
       "progress": 100,
-      "agent": "backend-integrator",
-      "updatedAt": "2026-11-30T10:43:18.848Z",
-      "note": "Supabase live: brand, katalog, API order"
+      "agent": "qa-reviewer",
+      "updatedAt": "2026-11-30T10:55:40.139Z",
+      "note": "Admin Novatus live + flow pass"
     }
   ],
   "activity": [
+    {
+      "at": "2026-11-30T10:55:40.303Z",
+      "agent": "qa-reviewer",
+      "text": "Admin Novatus live: login, transaksi, produk, QRIS"
+    },
+    {
+      "at": "2026-11-30T10:55:40.222Z",
+      "agent": "qa-reviewer",
+      "text": "Tiara -> done · QA Novatus admin"
+    },
+    {
+      "at": "2026-11-30T10:55:40.139Z",
+      "agent": "qa-reviewer",
+      "text": "ORD-26 Novatus -> qa"
+    },
     {
       "at": "2026-11-30T10:43:18.905Z",
       "agent": "backend-integrator",
