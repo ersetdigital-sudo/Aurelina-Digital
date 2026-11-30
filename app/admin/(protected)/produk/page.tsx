@@ -1,24 +1,26 @@
 import { Package } from "lucide-react";
-import { adminProducts } from "@/lib/queries";
+import { adminProductsWithItems } from "@/lib/queries";
 import { PageHero } from "@/components/admin/PageHero";
+import { ProductEditor } from "@/components/admin/ProductEditor";
 import { ProductToggle } from "@/components/admin/ProductToggle";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminProductsPage() {
-  const products = await adminProducts();
+  const products = await adminProductsWithItems();
   const active = products.filter((product) => product.active).length;
+  const nominalCount = products.reduce((sum, product) => sum + product.items.length, 0);
 
   return (
     <div className="adm-page">
       <PageHero
         icon={Package}
         title="Produk & Harga"
-        subtitle="Atur layanan dan status tampil di storefront"
-        actions={<span className="adm-label">{active} aktif · {products.length} total</span>}
+        subtitle="Atur layanan, harga, dan nominal langsung dari sini"
+        actions={<span className="adm-label">{active} aktif · {products.length} produk · {nominalCount} nominal</span>}
       />
 
-      <div className="adm-grid adm-grid-3">
+      <div className="adm-grid adm-grid-2">
         {products.map((product) => (
           <div key={product.id} className="adm-card">
             <div className="adm-flex" style={{ alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
@@ -33,9 +35,12 @@ export default async function AdminProductsPage() {
               </span>
             </div>
 
-            <div style={{ marginTop: 16 }}>
+            <div style={{ marginTop: 14, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
               <ProductToggle id={product.id} active={product.active} />
+              <span className="adm-label">{product.items.length} nominal</span>
             </div>
+
+            <ProductEditor product={product} />
           </div>
         ))}
       </div>
@@ -43,8 +48,7 @@ export default async function AdminProductsPage() {
       {products.length === 0 ? <p className="adm-hint">Belum ada produk untuk brand ini.</p> : null}
 
       <p className="adm-hint" style={{ marginTop: 20 }}>
-        Harga nominal tersimpan di <code>product_items</code>; ubah lewat seed katalog agar konsisten dengan{" "}
-        <code>office/catalog.json</code>.
+        Perubahan harga dan nominal langsung disimpan ke Supabase dan dipakai storefront. Hapus nominal yang sudah tidak dipakai.
       </p>
     </div>
   );

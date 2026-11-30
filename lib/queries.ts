@@ -36,6 +36,8 @@ export type DbItem = {
   active: boolean;
 };
 
+export type DbProductWithItems = DbProduct & { items: DbItem[] };
+
 export type DbOrder = {
   id: string;
   invoice: string;
@@ -276,6 +278,120 @@ export async function adminProducts(): Promise<DbProduct[]> {
   if (!id) return [];
   const { data } = await supabase.from("products").select("*").eq("brand_id", id).order("sort", { ascending: true });
   return (data ?? []) as DbProduct[];
+}
+
+export async function adminProductsWithItems(): Promise<DbProductWithItems[]> {
+  const { supabase, id } = await brandId();
+  if (!id) return [];
+
+  const { data: products } = await supabase
+    .from("products")
+    .select("*")
+    .eq("brand_id", id)
+    .order("sort", { ascending: true });
+  const list = (products ?? []) as DbProduct[];
+  if (!list.length) return [];
+
+  const { data: items } = await supabase
+    .from("product_items")
+    .select("*")
+    .in(
+      "product_id",
+      list.map((product) => product.id),
+    )
+    .order("position", { ascending: true });
+
+  const grouped = new Map<string, DbItem[]>();
+  for (const item of (items ?? []) as DbItem[]) {
+    const current = grouped.get(item.product_id) ?? [];
+    current.push(item);
+    grouped.set(item.product_id, current);
+  }
+
+  return list.map((product) => ({ ...product, items: grouped.get(product.id) ?? [] }));
+}
+
+export async function addProductItem(
+  productId: string,
+  input: { label: string; value: number | null; price: number },
+) {
+  const { supabase, id } = await brandId();
+  if (!id) return false;
+
+  const { data: product } = await supabase
+    .from("products")
+    .select("id")
+    .eq("id", productId)
+    .eq("brand_id", id)
+    .maybeSingle();
+  if (!product) return false;
+
+  const { data: last } = await supabase
+    .from("product_items")
+    .select("position")
+    .eq("product_id", productId)
+    .order("position", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  const { error } = await supabase.from("product_items").insert({
+    product_id: productId,
+    label: input.label,
+    value: input.value,
+    price: input.price,
+    position: (last?.position ?? -1) + 1,
+    active: true,
+  });
+  return !error;
+}
+
+export async function updateProductItem(
+  itemId: string,
+  patch: { label?: string; value?: number | null; price?: number; active?: boolean },
+) {
+  const { supabase, id } = await brandId();
+  if (!id) return false;
+
+  const { data: item } = await supabase
+    .from("product_items")
+    .select("product_id")
+    .eq("id", itemId)
+    .maybeSingle();
+  if (!item) return false;
+
+  const { data: product } = await supabase
+    .from("products")
+    .select("id")
+    .eq("id", item.product_id)
+    .eq("brand_id", id)
+    .maybeSingle();
+  if (!product) return false;
+
+  const { error } = await supabase.from("product_items").update(patch).eq("id", itemId);
+  return !error;
+}
+
+export async function deleteProductItem(itemId: string) {
+  const { supabase, id } = await brandId();
+  if (!id) return false;
+
+  const { data: item } = await supabase
+    .from("product_items")
+    .select("product_id")
+    .eq("id", itemId)
+    .maybeSingle();
+  if (!item) return false;
+
+  const { data: product } = await supabase
+    .from("products")
+    .select("id")
+    .eq("id", item.product_id)
+    .eq("brand_id", id)
+    .maybeSingle();
+  if (!product) return false;
+
+  const { error } = await supabase.from("product_items").delete().eq("id", itemId);
+  return !error;
 }
 
 export async function adminOrders(): Promise<DbOrder[]> {

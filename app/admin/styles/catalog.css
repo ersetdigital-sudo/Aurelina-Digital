@@ -386,3 +386,104 @@
     padding: 16px;
   }
 }
+
+/* ============ editor harga & nominal ============ */
+
+.admin-root .adm-price-editor {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--adm-line);
+}
+
+.admin-root .adm-price-body {
+  margin-top: 12px;
+}
+
+.admin-root .adm-price-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 440px;
+  padding-right: 4px;
+  overflow-y: auto;
+}
+
+.admin-root .adm-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--adm-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.admin-root .adm-price-row.is-off {
+  opacity: 0.55;
+}
+
+.admin-root .adm-price-field {
+  display: flex;
+  flex: 1 1 110px;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.admin-root .adm-price-field span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--adm-muted);
+}
+
+.admin-root .adm-price-field input {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--adm-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--adm-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-root .adm-price-field input:focus {
+  outline: none;
+  border-color: var(--adm-ink);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+.admin-root .adm-price-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.admin-root .adm-price-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px dashed var(--adm-line);
+  border-radius: 12px;
+  background: var(--adm-soft);
+}
+
+.admin-root .adm-price-add .adm-price-field {
+  flex: 1 1 130px;
+}
+
+.admin-root .adm-price-add .adm-btn {
+  flex: none;
+}
+
+.admin-root .adm-danger {
+  color: var(--adm-red);
+  border-color: rgba(185, 28, 28, 0.28);
+}

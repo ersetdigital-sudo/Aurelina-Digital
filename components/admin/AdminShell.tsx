@@ -46,11 +46,13 @@ export function AdminShell({
   brandName,
   email,
   actionCount,
+  logoUrl,
   children,
 }: {
   brandName: string;
   email: string;
   actionCount: number;
+  logoUrl?: string | null;
   children: React.ReactNode;
 }) {
   const pathname = usePathname() ?? "";
@@ -112,6 +114,16 @@ export function AdminShell({
         </button>
 
         <div className="adm-side-brand">
+          {logoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={logoUrl}
+              alt=""
+              width={40}
+              height={40}
+              style={{ borderRadius: 12, objectFit: "contain", background: "#fff" }}
+            />
+          ) : null}
           <b>{brandName}</b>
           <span>ADMIN</span>
         </div>

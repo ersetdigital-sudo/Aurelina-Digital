@@ -10,7 +10,7 @@ export default async function ProtectedAdminLayout({ children }: { children: Rea
   const actionCount = orders.filter((order) => order.status === "pending").length;
 
   return (
-    <AdminShell brandName={brand.name} email={admin.email} actionCount={actionCount}>
+    <AdminShell brandName={brand.name} email={admin.email} actionCount={actionCount} logoUrl={brand.logo_url}>
       {children}
     </AdminShell>
   );
