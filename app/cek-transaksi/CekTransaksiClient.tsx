@@ -1,10 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Tile from "@/components/Tile";
-import { PRODUCTS, rp, type Tx } from "@/lib/data";
 
 const F: [string, string][] = [
   ["Berapa lama proses top up?", "Rata-rata 5 detik setelah pembayaran terkonfirmasi. Pada jam sibuk maksimal 5 menit."],
@@ -19,12 +16,6 @@ export default function CekTransaksiClient() {
   const router = useRouter();
   const [inv, setInv] = useState("");
   const [msg, setMsg] = useState("");
-  const [list, setList] = useState<Tx[]>([]);
-
-  useEffect(() => {
-    const all = JSON.parse(localStorage.getItem("ad_tx") || "{}");
-    setList(Object.values<Tx>(all).sort((a, b) => b.created - a.created));
-  }, []);
 
   const check = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,42 +56,6 @@ export default function CekTransaksiClient() {
         </p>
       </section>
 
-      <section className="mt-8">
-        <h2 className="font-display font-extrabold text-2xl">Riwayat di perangkat ini</h2>
-        <div id="hist" className="mt-4 space-y-3">
-          {list.length ? (
-            list.map((t) => {
-              const p = PRODUCTS.find((x) => x.s == t.s)!;
-              return (
-                <Link key={t.inv} href={`/invoice?id=${t.inv}`} className="card p-4 flex items-center gap-4">
-                  <div className="w-12 shrink-0">
-                    <Tile p={p} className="!text-base" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="font-bold truncate">
-                      {p.n} · {t.item}
-                    </div>
-                    <div className="text-xs text-black/55">
-                      #{t.inv} · {new Date(t.created).toLocaleDateString("id-ID")}
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-bold">{rp(t.total)}</div>
-                    <div className={`text-xs font-bold ${t.status == "paid" ? "text-[#0a8f5a]" : "text-[#ff5a1f]"}`}>{t.status == "paid" ? "SUKSES" : t.status == "pending" ? "DI CEK" : "MENUNGGU"}</div>
-                  </div>
-                </Link>
-              );
-            })
-          ) : (
-            <div className="card p-6 text-center text-black/60">
-              Belum ada transaksi.{" "}
-              <Link href="/" className="underline font-semibold text-[#ff5a1f]">
-                Mulai top up
-              </Link>
-            </div>
-          )}
-        </div>
-      </section>
 
       <section id="faq" className="mt-14">
         <h2 className="font-display font-extrabold text-3xl md:text-4xl">Pertanyaan umum</h2>

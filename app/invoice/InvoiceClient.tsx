@@ -5,7 +5,7 @@ import Link from "next/link";
 import { PRODUCTS, rp, type Tx } from "@/lib/data";
 import { CheckIcon, PartyIcon } from "@/components/icons";
 
-export default function InvoiceClient({ id }: { id: string }) {
+export default function InvoiceClient({ id, qris }: { id: string; qris: string }) {
   const [loaded, setLoaded] = useState(false);
   const [tx, setTx] = useState<Tx | null>(null);
   const [copied, setCopied] = useState(false);
@@ -14,41 +14,40 @@ export default function InvoiceClient({ id }: { id: string }) {
 
   useEffect(() => {
     let alive = true;
+    let timer: ReturnType<typeof setTimeout>;
+    const read = () => JSON.parse(localStorage.getItem("ad_tx") || "{}");
     const load = async () => {
-      const all = JSON.parse(localStorage.getItem("ad_tx") || "{}");
-      if (all[id]) {
-        if (alive) {
-          setTx(all[id]);
-          setLoaded(true);
-        }
-        return;
+      const cached: Tx | undefined = read()[id];
+      if (cached && alive) {
+        setTx(cached);
+        setLoaded(true);
       }
 
+      let next = cached;
       try {
         const res = await fetch(`/api/orders/${encodeURIComponent(id)}`, { cache: "no-store" });
         if (res.ok) {
-          const tx = (await res.json()) as Tx;
-          const saved = JSON.parse(localStorage.getItem("ad_tx") || "{}");
-          saved[tx.inv] = tx;
+          const server = (await res.json()) as Tx;
+          const saved = read();
+          const local: Tx | undefined = saved[server.inv];
+          // The admin's verdict comes from the server; while it is still unpaid, keep the buyer's own confirmation.
+          next = local ? { ...local, status: server.status === "pending" && local.status === "confirmed" ? "confirmed" : server.status } : server;
+          saved[server.inv] = next;
           localStorage.setItem("ad_tx", JSON.stringify(saved));
-          if (alive) {
-            setTx(tx);
-            setLoaded(true);
-          }
-          return;
         }
       } catch {
-        // Offline / Supabase not configured: show "not found" below.
+        // Offline / Supabase not configured: keep what this device has.
       }
 
-      if (alive) {
-        setTx(null);
-        setLoaded(true);
-      }
+      if (!alive) return;
+      setTx(next ?? null);
+      setLoaded(true);
+      if (next && !["paid", "failed", "expired"].includes(next.status ?? "")) timer = setTimeout(load, 15000);
     };
     load();
     return () => {
       alive = false;
+      clearTimeout(timer);
     };
   }, [id]);
 
@@ -93,7 +92,7 @@ export default function InvoiceClient({ id }: { id: string }) {
         <div className="text-center">
           <div className="font-semibold">Scan QRIS dengan e-wallet / m-banking apa pun</div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/qris_barcode_only.png" alt="QRIS" width={288} height={288} className="mx-auto mt-4 w-60 h-60 object-contain bg-white border-2 border-[#140d2b] rounded-xl p-2" />
+          <img src={qris} alt="QRIS" width={288} height={288} className="mx-auto mt-4 w-60 h-60 object-contain bg-white border-2 border-[#140d2b] rounded-xl p-2" />
           <p className="text-sm text-black/60 mt-3">Pastikan nominal sesuai total tagihan.</p>
         </div>
       );

@@ -7,5 +7,5 @@ export const metadata: Metadata = { title: "Invoice · Aurelina Digital" };
 
 export default async function Page({ searchParams }: Props) {
   const { id } = await searchParams;
-  return <InvoiceClient id={id || ""} />;
+  return <InvoiceClient id={id || ""} qris="/img/qris_barcode_only.png" />;
 }
