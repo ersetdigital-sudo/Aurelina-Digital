@@ -53,7 +53,9 @@ export default function InvoiceClient({ id }: { id: string }) {
   }, [id]);
 
   const paid = tx?.status == "paid";
-  const pending = tx?.status == "pending";
+  // Database "pending" means unpaid, so the buyer's own confirmation needs a separate marker.
+  const pending = tx?.status == "confirmed";
+  const closed = tx?.status == "failed" || tx?.status == "expired";
 
   useEffect(() => {
     if (!tx || paid || pending) return;
@@ -142,7 +144,7 @@ export default function InvoiceClient({ id }: { id: string }) {
   const sim = () => {
     setSimText("Mengirim konfirmasi…");
     setTimeout(() => {
-      const updated = { ...tx, status: "pending" };
+      const updated = { ...tx, status: "confirmed" };
       const all = JSON.parse(localStorage.getItem("ad_tx") || "{}");
       all[id] = updated;
       localStorage.setItem("ad_tx", JSON.stringify(all));
@@ -179,7 +181,7 @@ export default function InvoiceClient({ id }: { id: string }) {
               ) : pending ? (
                 "Terima kasih!"
               ) : (
-                "Menunggu pembayaran"
+                closed ? "Pesanan sudah ditutup" : "Menunggu pembayaran"
               )}
             </h1>
             <p className="mt-2 opacity-90">
@@ -191,7 +193,7 @@ export default function InvoiceClient({ id }: { id: string }) {
               <span className="font-semibold">Total bayar</span>
               <span className="font-display font-extrabold text-3xl">{rp(tx.total)}</span>
             </div>
-            {paid || pending ? null : <div className="bg-[#fff8ef] border-2 border-[#140d2b] rounded-2xl p-5">{payBox}</div>}
+            {paid || pending || closed ? null : <div className="bg-[#fff8ef] border-2 border-[#140d2b] rounded-2xl p-5">{payBox}</div>}
             {pending ? (
               <div className="bg-[#fff8ef] border-2 border-[#140d2b] rounded-2xl p-5 text-center">
                 <div className="font-display font-extrabold text-lg">Terima kasih, konfirmasi kamu sudah kami terima.</div>
